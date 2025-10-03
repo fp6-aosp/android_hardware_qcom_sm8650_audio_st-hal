@@ -1,4 +1,8 @@
 soong_namespace {
+    imports: [
+        "hardware/qcom/sm8650/audio/pal",
+        "hardware/qcom/sm8650/audio/primary-hal",
+    ],
 }
 
 soong_config_module_type {
@@ -57,14 +61,10 @@ target_board_platform_cc_library_shared {
     header_libs: [
         "libhardware_headers",
         "libsystem_headers",
-    ] + select(soong_config_variable("qtiaudio", "legacy_headers_namespace"), {
-        any @ value: [
-            "//" + value + ":libarpal_headers",
-            "//" + value + ":libaudio_extn_headers",
-            "//" + value + ":libaudio_hal_headers",
-        ],
-        default: [],
-    }) + select(soong_config_variable("qtiaudio", "feature_lsm_hidl"), {
+        "libarpal_headers",
+        "libaudio_extn_headers",
+        "libaudio_hal_headers",
+    ] + select(soong_config_variable("qtiaudio", "feature_lsm_hidl"), {
         "true": ["liblisten_headers"],
         default: [],
     }),
@@ -79,10 +79,8 @@ target_board_platform_cc_library_shared {
         "libhidlbase",
         "libprocessgroup",
         "libutils",
-    ] + select(soong_config_variable("qtiaudio", "legacy_libarpal_namespace"), {
-        any @ value: ["//" + value + ":libar-pal"],
-        default: [],
-    }) + select(soong_config_variable("qtiaudio", "feature_lsm_hidl"), {
+        "libar-pal",
+    ] + select(soong_config_variable("qtiaudio", "feature_lsm_hidl"), {
         "true": [
             "vendor.qti.hardware.ListenSoundModel@1.0-impl",
             "vendor.qti.hardware.ListenSoundModel@1.0",
